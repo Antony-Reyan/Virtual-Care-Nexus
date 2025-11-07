@@ -1,0 +1,25 @@
+{% load static %}
+{% include 'link.html' %}
+{% include 'nav.html' %}
+{% include 'footer.html' %}
+{% url 'download_pdf' %}
+
+
+
+
+`
+def hospital_inbox(request):
+    pdb.set_trace()
+    hospital_id = request.session.get('user_id')
+    patient_hos_requests = Patient_doctor_request.objects.filter(req_hospital_id=hospital_id)
+    patient_hos_response = Doctor_patient_Response.objects.filter(res_hospital_id=hospital_id)
+    
+    if patient_doc_requests.exists():
+        # Merge both dictionaries into one
+        context = {
+            'patient_hos_requests': patient_doc_requests,
+            'patient_hos_response': patient_doc_response
+        }
+        return render(request, 'cards/hospital_inbox.html', context)
+    else:
+        return HttpResponse("No matching appointment found.")

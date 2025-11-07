@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Portal</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Custom CSS -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        #header {
+            background-color: #4073ff; /* Dark blue background */
+            color: #fff; /* White text */
+            padding: 15px 0;
+            width: 100%;
+            z-index: 1000; /* Ensure it's above other content */
+            position: fixed; /* Fix the header to the top */
+            transition: background-color 0.3s ease; /* Smooth transition for background color */
+        }
+
+        #nav_con {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 32px; /* Increase font size */
+            font-weight: bold;
+            text-decoration: none;
+            color: #fff; /* White text color */
+            transition: color 0.3s ease, transform 0.3s ease; /* Smooth transition for color and transform */
+        }
+
+        .logo:hover {
+            color: #f0f0f0; /* Change text color on hover */
+            transform: scale(1.1); /* Slightly enlarge the logo on hover */
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex; /* Use flexbox for alignment */
+            align-items: center; /* Align items vertically */
+            justify-content: space-between; /* Space out the links */
+            padding: 0; /* Remove default padding */
+            margin: 0; /* Remove default margin */
+        }
+
+        .navbar ul li {
+            margin-right: 20px;
+        }
+
+        .navbar ul li:last-child {
+            margin-right: 0;
+        }
+
+        .navbar ul li a {
+            color: #fff; /* White text color for the navigation links */
+            text-decoration: none;
+            transition: color 0.3s ease;
+            padding: 5px 10px; /* Add some padding for better touch target area */
+            border-radius: 5px; /* Rounded corners for links */
+        }
+
+        .navbar ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.1); /* Slight background color on hover */
+            color: #000000; /* Yellow text color on hover */
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 28px;
+            color: #fff; /* White color for the toggle icon */
+        }
+
+        @media (max-width: 768px) {
+            .mobile-nav-toggle {
+                display: block;
+            }
+
+            .navbar ul {
+                display: none;
+                width: 100%;
+                text-align: center;
+                padding-top: 10px;
+            }
+
+            .navbar ul.active {
+                display: block;
+            }
+
+            .navbar ul li {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+
+        .patientProfileContainer {
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 80px; /* Adjust margin to account for the fixed header */
+        }
+
+        /* Adjustments for the sidebar container */
+/* Adjustments for the sidebar container */
+/* Adjustments for the sidebar container */
+.sidebar-container {
+    position: fixed; /* Fix the sidebar to the left side */
+    top: 81.2px; /* Adjusted to align below the header */
+    left: 0; /* Align it to the left */
+    height: calc(100vh - 81.2px); /* Adjusted to take up the full viewport height minus the header height */
+    width: 10%; /* Set the width to 10% */
+    background-color: #4073ff; /* Match the header background color */
+    overflow-y: auto; /* Enable scrolling if content overflows */
+    z-index: 1000; /* Ensure it's above other content */
+}
+
+/* Adjustments for the nav-sidebar */
+.nav-sidebar {
+    width: 100%; /* Take up the full width of the sidebar container */
+    height: 100%; /* Take up the full height of the sidebar container */
+}
+
+.nav-sidebar table {
+    width: 100%; /* Take up the full width of the nav-sidebar */
+    height: 100%; /* Take up the full height of the nav-sidebar */
+    border-collapse: collapse; /* Remove space between table cells */
+}
+
+.nav-sidebar td {
+    padding: 10px 20px; /* Adjust padding */
+    border-bottom: 1px solid #ccc; /* Add border between rows */
+    text-align: left; /* Align text to the left */
+    color: #fff; /* Match the text color of the top nav bar */
+    background-color: #4073ff; /* Match the background color of the top nav bar */
+}
+
+.nav-sidebar .nav-link {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    width: 100%; /* Make the link take up the full width of the table cell */
+    height: 100%; /* Make the link take up the full height of the table cell */
+    padding: 5px 10px; /* Reduced padding to make the links more compact */
+}
+
+
+.nav-sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #f0f0f0;
+}
+
+
+/* Main Content Container */
+/* Main Content Container */
+.main-content-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    margin-top: 50px;
+    max-width: 1340px;
+    margin-left: auto;
+    margin-right: 120px;
+    height: auto;
+}
+
+
+
+
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar HTML -->
+    <header id="header" class="fixed-top header-inner-pages">
+        <div id='nav_con' class="container">
+            <h1 class="logo">VC-Nexus</h1>
+            <nav class="navbar">
+                <ul>
+                    <li><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                    <li><a class="nav-link" href="{% url 'login' %}">Logout</a></li>
+                
+                </ul>
+                <i class="bi bi-list mobile-nav-toggle"></i>
+            </nav><!-- .navbar -->
+        </div>
+    </header><!-- End Header -->
+
+    <!-- Sidebar Container -->
+    <div class="sidebar-container">
+        <nav class="nav-sidebar">
+            <table>
+                <tr><td><a class="nav-link active" aria-current="page" href="{% url 'doctor_profile' %}">Profile</a></td></tr>
+                <tr><td><a class="nav-link" href="{% url 'doctor_inbox' %}">Inbox</a></td></tr>
+                <tr><td><a class="nav-link" href="{% url 'patient_doctor_appointment_response' %}">Patient Response</a></td></tr>
+                <tr><td><a class="nav-link" href="#">Online Meeting</a></td></tr>
+               
+            </table>
+        </nav>
+    </div>
+
+   
+         
+</div>
+
+
+
+
+
+
+<!-- Bootstrap JS and jQuery -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+    
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('.navbar ul');
+            const toggle = document.querySelector('.mobile-nav-toggle');
+           
+            // Toggle mobile navigation menu
+            toggle.addEventListener('click', function() {
+               navbar.classList.toggle('active');
+            });
+           
+            // Close mobile navigation menu when a link is clicked
+            const navLinks = navbar.querySelectorAll('a.nav-link');
+            navLinks.forEach(function(link) {
+               link.addEventListener('click', function() {
+                 navbar.classList.remove('active');
+               });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+    const sidebarNavbar = document.querySelector('.nav-sidebar');
+    const toggle = document.querySelector('.mobile-nav-toggle');
+   
+    // Toggle mobile navigation menu for sidebar
+    toggle.addEventListener('click', function() {
+       sidebarNavbar.classList.toggle('active');
+    });
+   
+    // Close mobile navigation menu when a link is clicked
+    const sidebarNavLinks = sidebarNavbar.querySelectorAll('a.nav-link');
+    sidebarNavLinks.forEach(function(link) {
+       link.addEventListener('click', function() {
+         sidebarNavbar.classList.remove('active');
+       });
+    });
+});
+
+    </script>
+</body>
+</html>

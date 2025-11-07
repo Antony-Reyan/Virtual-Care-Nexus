@@ -1,0 +1,9 @@
+{% load static %}
+{% include 'link.html' %}
+{% include 'nav.html' %}
+{% include 'footer.html' %}
+{% url 'download_pdf' %}
+
+
+
+

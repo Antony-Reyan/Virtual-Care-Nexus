@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>hospital Registration Success</title>
+</head>
+<body>
+
+<h2>Registration Successful!</h2>
+
+<p><strong>hospital ID:</strong> {{ hospital.hospital_id }}</p>
+<p><strong>hospital Name:</strong> {{ hospital.hospital_name }}</p>
+<p><strong>Registration Date and Time:</strong> {{ hospital.registration_date }}</p>
+
+<form method="post" action="{% url 'hospital_login' %}">
+    {% csrf_token %}
+    <button type="submit">OK</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+{% load static %}
+<html lang="en">
+<head>
+    <title>Login</title>
+    {% include 'link.html' %}
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .center-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Full viewport height */
+            width: 100%; /* Full viewport width */
+        }
+        .container_log { /* Renamed from .container */
+            max-width: 960px;
+            width: 100%;
+            padding: 20px; /* Increase padding for better spacing */
+            border: 2px solid #02007e; /* Add a border with the specified color */
+            border-radius: 10px; /* Rounded corners for a softer look */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+            background-color: #fff; /* Ensure the background is white */
+        }
+        .main {
+            background-color: #fff;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            text-align: center; /* Center the text */
+            font-size:25px; /* Increase the font size */
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .user-type-list { /* Unique class for the ul */
+            list-style-type: none;
+            padding: 0;
+            display: flex; /* Use flexbox to center the list items */
+            flex-direction: column; /* Stack the list items vertically */
+            align-items: center; /* Center the list items horizontally */
+        }
+        .user-type-list li {
+            margin-bottom: 10px;
+        }
+        .user-type-list li a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .user-type-list li:hover {
+            background-color: #f0f0f0; /* Hover effect: change background color */
+        }
+       
+    </style>
+</head>
+<body>
+{% include 'nav.html' %}
+<div class="center-content">
+    <div class="container_log" id="containerLog">
+        <div class="main">
+            <h2>Select User Type</h2>
+            <ul class="user-type-list"> <!-- Assigned a unique class -->
+                <li><a href="{% url 'hospital_login' %}">Hospital</a></li>
+                <li><a href="{% url 'doctor_login' %}">Doctor</a></li>
+                <li><a href="{% url 'patient_login' %}">Patient</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% include 'footer.html' %}
+
+<!-- JavaScript for responsive design -->
+<script>
+    function adjustContainerLog() {
+        var containerLog = document.getElementById('containerLog');
+        var viewportWidth = window.innerWidth;
+
+        if (viewportWidth <= 600) {
+            containerLog.style.fontSize = '14px';
+        } else if (viewportWidth <= 960) {
+            containerLog.style.fontSize = '16px';
+        } else {
+            containerLog.style.fontSize = '18px';
+        }
+    }
+
+    // Adjust the container on page load
+    adjustContainerLog();
+
+    // Adjust the container when the window is resized
+    window.addEventListener('resize', adjustContainerLog);
+</script>
+
+</body>
+</html>

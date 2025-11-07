@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>hospital Login</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Custom CSS -->
+    <style>
+        .hospitalLoginContainer {
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .hospitalLoginPage {
+            width: 100%;
+            max-width: 500px;
+        }
+        .error {
+            color: red;
+        }
+        /* Enhanced styling for the card */
+        .login-card {
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #fff; /* White background for the card */
+        }
+        .login-card .card-body {
+            padding: 30px; /* Increased padding for a more spacious form */
+        }
+        .login-card .form-group {
+            margin-bottom: 25px; /* Increased margin for better spacing between form elements */
+        }
+        .login-card .btn-primary {
+            background-color: #007bff; /* Customize the button color */
+            border-color: #007bff; /* Ensure the border color matches the background color */
+        }
+        .login-card .btn-primary:hover {
+            background-color: #0056b3; /* Darken the button color on hover */
+            border-color: #0056b3; /* Darken the border color on hover */
+        }
+        .login-card .btn-link {
+            color: #007bff; /* Customize the link color */
+        }
+        .login-card .btn-link:hover {
+            text-decoration: underline; /* Add underline on hover */
+        }
+    </style>
+</head>
+<body>
+    {% include 'nav.html' %}
+    <div class="hospitalLoginContainer">
+        <div class="hospitalLoginPage">
+            <h2 class="text-center">Hospital Login</h2>
+            <!-- Enhanced Bootstrap Card for the form -->
+            <div class="card login-card">
+                <div class="card-body">
+                    <form id="loginForm" method="post" action="{% url 'hospital_login' %}">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="hospital_id">Hospital ID:</label>
+                            <input type="text" class="form-control" id="hospital_id" name="hospital_id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password:</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Login</button>
+                    </form>
+                    {% if error %}
+                        <p class="error">{{ error }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            <a class="btn btn-link" href="{% url 'hospital_registration' %}">Sign Up</a>
+        </div>
+    </div>
+    <!-- Bootstrap JS and jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Custom JS for form validation -->
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            var hospitalId = document.getElementById('hospital_id').value;
+            var password = document.getElementById('password').value;
+
+            if (hospitalId === '' || password === '') {
+                event.preventDefault();
+                alert('Please fill in all fields.');
+            }
+        });
+    </script>
+</body>
+</html>

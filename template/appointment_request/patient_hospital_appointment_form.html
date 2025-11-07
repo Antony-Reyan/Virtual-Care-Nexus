@@ -1,0 +1,8 @@
+{% block content %}
+  <h2>Patient-Hospital Appointment Form</h2>
+  <form method="post" action="{% url 'patient_hospital_appointment' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">OK</button>
+  </form>
+{% endblock %}

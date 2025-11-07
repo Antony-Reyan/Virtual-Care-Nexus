@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient</title>
+
+
+    <style>
+        /* Patient Profile Container */
+.patientProfileContainer {
+    width: 100%;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    transition: box-shadow 0.3s ease;
+}
+
+.patientProfileContainer:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Additional Content */
+.additional-content {
+    width: 100%;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+
+/* Button Container */
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    transition: background-color 0.3s ease;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin-right: 10px;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+/* Messages Block */
+.messages {
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+/* Links */
+.main-content-container a {
+    font-size: 1.1rem;
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.main-content-container a:hover {
+    color: #0056b3;
+}
+
+
+#profile {
+            max-width: 800px;
+            margin-top: 50px;
+        }
+        .card {
+            border: 1px solid rgba(0, 0, 0, 0.125);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            background-color: #fff;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+        th {
+            font-weight: bold;
+        }
+        .alert {
+            background-color: #fff3cd;
+            border-color: #ffeeba;
+            color: #856404;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+        /* New styles */
+        .card {
+            transition: box-shadow 0.3s ease;
+        }
+        .card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .card-title {
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary {
+            border-radius: 20px;
+            padding: 10px 20px;
+        }
+        .alert {
+            border: 1px solid #ffeeba;
+        }
+    </style>
+</head>
+
+    </style>
+</head>
+<body>
+    {% include 'patient_portal.html' %}
+
+<div class="main-content-container">
+    <!-- Patient Profile Container -->
+    
+    <div  id="Profile" class="container">
+        <h1 class="mb-4 text-center">Hospitals</h1>
+        {% block content %}
+        <!-- Display other hospital details here -->
+       
+            <table>
+           <thead>
+             <tr>
+               <th>Hospital ID</th>
+               <th>Hospital Name</th>
+               <th>email</th>
+               <th>Mobile Number</th>
+               <th> Address</th>
+               <th>Location</th>
+              
+               
+             </tr>
+           </thead>
+           <tbody>
+             {% for request in all_hospital %}
+               <tr>
+                   <td>{{request.hospital_id}}</td>
+                   <td>{{request.hospital_name}}</td>
+                 <td>{{ request.email }}</td>
+                 <td>{{ request.mobile_number }}</td>
+                 <td>{{request.address}}</td>
+                 <td>{{request.hospital_location}}</td>
+              
+
+               </tr>
+             {% empty %}
+               <tr>
+                 <td colspan="2">No appointment requests yet.</td>
+               </tr>
+             {% endfor %}
+           </tbody>
+        </table>
+       {% endblock %}
+       
+    </div>
+
+ 
+     
+    
+</div>
+</body>
+</html>
+
+
+
+
+
+
+

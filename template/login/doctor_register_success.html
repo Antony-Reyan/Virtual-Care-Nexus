@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>doctor Registration Success</title>
+</head>
+<body>
+
+<h2>Registration Successful!</h2>
+
+<p><strong>Doctor ID:</strong> {{ doctor.doctor_id }}</p>
+<p><strong>Doctor Name:</strong> {{ doctor.first_name }} {{ doctor.last_name }}</p>
+<p><strong>Registration Date and Time:</strong> {{ doctor.registration_date }}</p>
+
+<form method="post" action="{% url 'doctor_login' %}">
+    {% csrf_token %}
+    <button type="submit">OK</button>
+</form>
+
+</body>
+</html>

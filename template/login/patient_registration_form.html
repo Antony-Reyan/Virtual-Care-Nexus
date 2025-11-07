@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration</title>
+    <link rel="stylesheet" href="patient_registration_style.css">
+    <style>
+      /* patient_registration_style.css */
+
+body#patient_form {
+    background-color: #f9fafb;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#pt_form {
+    width: 900px;
+    max-width: 100%;
+    padding: 35px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    
+}
+
+h2 {
+    color: #007bff;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-group {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+    </style>
+
+</head>
+{% include 'nav.html' %}
+<body id="patient_form">
+  
+    <div id="pt_form" class="container">
+        <h2>Patient Registration</h2>
+        <form method="post" action="{% url 'patient_registration' %}">
+            {% csrf_token %}
+            
+            <!-- Render form fields using Django template tags -->
+            {{ form.non_field_errors }}
+            
+            <div class="form-group">
+                <label for="{{ form.first_name.id_for_label }}">First Name:</label>
+                {{ form.first_name }}
+                {{ form.first_name.errors }}
+            </div>
+            
+            <div class="form-group">
+              <label for="{{ form.last_name.id_for_label }}">Last Name:</label>
+              {{ form.last_name }}
+              {{ form.last_name.errors }}
+          </div>
+          
+          <div class="form-group">
+              <label for="{{ form.age.id_for_label }}">Age:</label>
+              {{ form.age }}
+              {{ form.age.errors }}
+          </div>
+          
+          <div class="form-group">
+              <label for="{{ form.gender.id_for_label }}">Gender:</label>
+              {{ form.gender }}
+              {{ form.gender.errors }}
+          </div>
+          <div class="form-group">
+            <label for="{{ form.mobile_no.id_for_label }}">Mobile Number:</label>
+            {{ form.mobile_no }}
+            {{ form.mobile_no.errors }}
+        </div>
+        
+          
+          <div class="form-group">
+              <label for="{{ form.email.id_for_label }}">Email:</label>
+              {{ form.email }}
+              {{ form.email.errors }}
+          </div>
+          
+          <div class="form-group">
+              <label for="{{ form.address.id_for_label }}">Address:</label>
+              {{ form.address }}
+              {{ form.address.errors }}
+          </div>
+          
+          <div class="form-group">
+              <label for="{{ form.password.id_for_label }}">Password:</label>
+              {{ form.password }}
+              {{ form.password.errors }}
+          </div>
+          
+          <div class="form-group">
+              <label for="{{ form.confirm_password.id_for_label }}">Confirm Password:</label>
+              {{ form.confirm_password }}
+              {{ form.confirm_password.errors }}
+          </div>
+            
+            <button type="submit">Register</button>
+        </form>
+    </div>
+</body>
+
+</html>

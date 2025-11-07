@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Appointment History</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS for additional styling -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin-top: 50px;
+        }
+        .card {
+            border: 1px solid rgba(0, 0, 0, 0.125);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            background-color: #fff;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+        th {
+            font-weight: bold;
+        }
+        .alert {
+            background-color: #fff3cd;
+            border-color: #ffeeba;
+            color: #856404;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+        /* New styles */
+        .card {
+            transition: box-shadow 0.3s ease;
+        }
+        .card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .card-title {
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary {
+            border-radius: 20px;
+            padding: 10px 20px;
+        }
+        .alert {
+            border: 1px solid #ffeeba;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="mb-4 text-center">Patient Appointment History</h1>
+
+        {% if latest_appointment and req_date %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Appointment Details</h5>
+                    <table>
+                        <tr>
+                            <th>Patient ID</th>
+                            <td>{{ latest_appointment.res_patient_id }}</td>
+                        </tr>
+                        <tr>
+                            <th>Patient Name</th>
+                            <td>{{ latest_appointment.res_patient_name }}</td>
+                        </tr>
+                        <tr>
+                            <th>Appointment ID</th>
+                            <td>{{ latest_appointment.res_doc_appointment_id }}</td>
+                        </tr>
+                        <tr>
+                            <th>Appointment Date</th>
+                            <td>{{ req_date.date_of_appointment }}</td>
+                        </tr>
+                        <tr>
+                            <th>Appointment Status</th>
+                            <td>{{ latest_appointment.get_appointment_status_display }}</td>
+                        </tr>
+                      
+                    </table>
+                    
+                    <!-- Form to confirm appointment and generate Jitsi Meet link -->
+                    <form method="post" action="{% url 'confirm_appointment' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="appointment_id" value="{{ latest_appointment.res_doc_appointment_id }}">
+                        <button type="submit" class="btn btn-primary">Confirm</button>
+                        
+                    </form>
+                    
+                </div>
+            </div>
+        {% else %}
+            <div class="alert" role="alert">
+                No appointment history found for this patient.
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Bootstrap JS and dependencies (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
